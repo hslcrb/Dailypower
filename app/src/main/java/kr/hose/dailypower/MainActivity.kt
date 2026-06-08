@@ -47,8 +47,8 @@ fun MainScreen() {
                     )
                 },
                 colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
-                    containerColor = Color(0xFF1A1A1A),
-                    titleContentColor = Color.White
+                    containerColor = Color.White.copy(alpha = 0.8f),
+                    titleContentColor = Color(0xFF1A202C)
                 )
             )
         },
@@ -61,28 +61,34 @@ fun MainScreen() {
                 text = { Text("새 루틴 커밋") }
             )
         },
-        containerColor = Color(0xFF121212)
+        containerColor = Color(0xFFF5F7FA) // 연한 그레이 블루 톤의 미니멀 배경
     ) { padding ->
-        Column(
+        Box(
             modifier = Modifier
                 .padding(padding)
                 .fillMaxSize()
+                .background(
+                    Brush.verticalGradient(
+                        colors = listOf(Color(0xFFFFFFFF), Color(0xFFE3E8EE))
+                    )
+                )
                 .padding(16.dp)
         ) {
-            Text(
-                "내 운동 저장소 (Repositories)",
-                color = Color.White,
-                fontSize = 20.sp,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.padding(bottom = 16.dp)
-            )
-            
-            // 프리큐어(임시 데이터) 루틴 목록
-            val dummyRoutines = listOf("가슴/삼두 루틴 v2.1", "하체 파괴 루틴 v1.0", "어깨 깡패 프로젝트 v0.9")
-            
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                items(dummyRoutines) { routine ->
-                    RoutineCard(name = routine)
+            Column {
+                Text(
+                    "내 운동 저장소 (Repositories)",
+                    color = Color(0xFF2D3748),
+                    fontSize = 22.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    modifier = Modifier.padding(bottom = 20.dp)
+                )
+                
+                val dummyRoutines = listOf("가슴/삼두 루틴 v2.1", "하체 파괴 루틴 v1.0", "어깨 깡패 프로젝트 v0.9")
+                
+                LazyColumn(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                    items(dummyRoutines) { routine ->
+                        RoutineCard(name = routine)
+                    }
                 }
             }
         }
@@ -91,14 +97,23 @@ fun MainScreen() {
 
 @Composable
 fun RoutineCard(name: String) {
+    // 리퀴드 글래스 (Liquid Glass) 효과를 위한 투명도 있는 카드
     Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF252525))
+        modifier = Modifier
+            .fillMaxWidth(),
+        shape = RoundedCornerShape(24.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = Color.White.copy(alpha = 0.7f)
+        ),
+        border = androidx.compose.foundation.BorderStroke(
+            1.dp, 
+            Color.White.copy(alpha = 0.5f)
+        ),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         Row(
             modifier = Modifier
-                .padding(20.dp)
+                .padding(24.dp)
                 .fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
@@ -106,21 +121,27 @@ fun RoutineCard(name: String) {
             Column {
                 Text(
                     text = name,
-                    color = Color.White,
+                    color = Color(0xFF1A202C),
                     fontSize = 18.sp,
-                    fontWeight = FontWeight.SemiBold
+                    fontWeight = FontWeight.Bold
                 )
                 Text(
                     text = "마지막 커밋: 2시간 전",
-                    color = Color.Gray,
-                    fontSize = 12.sp
+                    color = Color(0xFF718096),
+                    fontSize = 13.sp
                 )
             }
-            IconButton(onClick = { /* 기록 보기 */ }) {
+            IconButton(
+                onClick = { /* 기록 보기 */ },
+                modifier = Modifier.background(
+                    Color(0xFFEDF2F7), 
+                    shape = RoundedCornerShape(12.dp)
+                )
+            ) {
                 Icon(
                     imageVector = Icons.Default.History,
                     contentDescription = "History",
-                    tint = Color(0xFF03A9F4)
+                    tint = Color(0xFF4A5568)
                 )
             }
         }

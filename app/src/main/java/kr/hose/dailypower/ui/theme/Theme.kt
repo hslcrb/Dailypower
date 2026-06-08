@@ -5,25 +5,25 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
-private val DarkColorScheme = darkColorScheme(
-    primary = Color(0xFFE91E63),
-    secondary = Color(0xFF03A9F4),
-    tertiary = Color(0xFF8BC34A),
-    background = Color(0xFF121212),
-    surface = Color(0xFF1A1A1A),
+private val LightColorScheme = lightColorScheme(
+    primary = Color(0xFF6200EE),
+    secondary = Color(0xFF03DAC6),
+    tertiary = Color(0xFF018786),
+    background = Color(0xFFF9F9F9),
+    surface = Color(0xFFFFFFFF),
     onPrimary = Color.White,
-    onSecondary = Color.White,
+    onSecondary = Color.Black,
     onTertiary = Color.White,
-    onBackground = Color.White,
-    onSurface = Color.White,
+    onBackground = Color(0xFF1C1B1F),
+    onSurface = Color(0xFF1C1B1F),
 )
 
 @Composable
 fun DailyPowerTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
+    darkTheme: Boolean = false, // 라이트 모드 고정 (미니멀 컨셉)
     content: @Composable () -> Unit
 ) {
-    val colorScheme = DarkColorScheme // 항상 다크 모드 지향 (상남자의 테마)
+    val colorScheme = LightColorScheme
 
     MaterialTheme(
         colorScheme = colorScheme,
