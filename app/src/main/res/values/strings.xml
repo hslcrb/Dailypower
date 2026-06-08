@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">데일리파워</string>
+    <string name="welcome_message">성령 충만한 근성장, 데일리파워에 오신 것을 환영합니다.</string>
+    <string name="routine_list">루틴 저장소</string>
+    <string name="add_routine">새 루틴 커밋</string>
+    <string name="commit_history">기록 로그</string>
+    <string name="exercise_name">운동 명칭</string>
+    <string name="sets">세트 수</string>
+</resources>
